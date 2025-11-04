@@ -214,7 +214,7 @@ export default function ClassTrackerPage(): JSX.Element {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-gradient-to-br from-rose-600/20 to-rose-900/20 rounded-xl p-4 border border-rose-600/30"
+            className="bg-linear-to-br from-rose-600/20 to-rose-900/20 rounded-xl p-4 border border-rose-600/30"
           >
             <div className="text-sm text-rose-300 mb-1">Absences</div>
             <div className="text-3xl font-bold text-white">{totalAbsences}</div>
@@ -229,7 +229,7 @@ export default function ClassTrackerPage(): JSX.Element {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className={`bg-gradient-to-br rounded-xl p-4 border ${
+            className={`bg-linear-to-br rounded-xl p-4 border ${
               netAbsences === 0
                 ? "from-emerald-600/20 to-emerald-900/20 border-emerald-600/30"
                 : "from-amber-600/20 to-amber-900/20 border-amber-600/30"
@@ -340,7 +340,7 @@ export default function ClassTrackerPage(): JSX.Element {
                 whileHover={{ scale: 1.02 }}
                 className={`p-4 rounded-xl border shadow-sm transition-all ${
                   sunday
-                    ? "bg-[#181b21] text-gray-500 border-gray-700 border-dashed"
+                    ? "bg-[#122001] text-gray-100 border-gray-200 border-dashed"
                     : "bg-[#1b1e24] border-gray-700 hover:border-indigo-600"
                 }`}
               >
