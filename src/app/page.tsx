@@ -135,6 +135,17 @@ export default function ClassTrackerPage(): JSX.Element {
       .slice(0, 10)
   );
 
+  // Calculate monthly statistics
+  const totalAbsences = sessions.filter((s) => s.duration === 0).length;
+  const sundaySessions = sessions.filter((s) => {
+    const date = new Date(s.date);
+    return date.getDay() === 0 && s.duration > 0;
+  }).length;
+  const netAbsences = Math.max(0, totalAbsences - sundaySessions);
+  const totalClasses = sessions.filter((s) => s.duration > 0).length;
+  const totalHours = sessions.reduce((sum, s) => sum + s.duration, 0);
+  const avgDuration = totalClasses > 0 ? (totalHours / totalClasses).toFixed(2) : "0";
+
   return (
     <div className="min-h-screen bg-[#0f1115] text-gray-200 p-6 md:p-12">
       <div className="max-w-5xl mx-auto space-y-6">
@@ -174,6 +185,64 @@ export default function ClassTrackerPage(): JSX.Element {
               + Add Entry
             </button>
           </div>
+        </div>
+
+        {/* Monthly Summary */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-gradient-to-br from-indigo-600/20 to-indigo-900/20 rounded-xl p-4 border border-indigo-600/30"
+          >
+            <div className="text-sm text-indigo-300 mb-1">Total Classes</div>
+            <div className="text-3xl font-bold text-white">{totalClasses}</div>
+            <div className="text-xs text-indigo-400 mt-1">{totalHours.toFixed(1)} hours total</div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="bg-gradient-to-br from-emerald-600/20 to-emerald-900/20 rounded-xl p-4 border border-emerald-600/30"
+          >
+            <div className="text-sm text-emerald-300 mb-1">Avg Duration</div>
+            <div className="text-3xl font-bold text-white">{avgDuration}h</div>
+            <div className="text-xs text-emerald-400 mt-1">per class session</div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="bg-gradient-to-br from-rose-600/20 to-rose-900/20 rounded-xl p-4 border border-rose-600/30"
+          >
+            <div className="text-sm text-rose-300 mb-1">Absences</div>
+            <div className="text-3xl font-bold text-white">{totalAbsences}</div>
+            {sundaySessions > 0 && (
+              <div className="text-xs text-rose-400 mt-1">
+                {sundaySessions} covered by Sunday
+              </div>
+            )}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className={`bg-gradient-to-br rounded-xl p-4 border ${
+              netAbsences === 0
+                ? "from-emerald-600/20 to-emerald-900/20 border-emerald-600/30"
+                : "from-amber-600/20 to-amber-900/20 border-amber-600/30"
+            }`}
+          >
+            <div className={`text-sm mb-1 ${netAbsences === 0 ? "text-emerald-300" : "text-amber-300"}`}>
+              Net Absences
+            </div>
+            <div className="text-3xl font-bold text-white">{netAbsences}</div>
+            <div className={`text-xs mt-1 ${netAbsences === 0 ? "text-emerald-400" : "text-amber-400"}`}>
+              {netAbsences === 0 ? "All covered!" : "after Sunday coverage"}
+            </div>
+          </motion.div>
         </div>
 
         {/* Form */}
@@ -322,12 +391,12 @@ export default function ClassTrackerPage(): JSX.Element {
                         <div className="text-sm font-medium text-gray-100">
                           {it.studentName}
                         </div>
-                        <div className="text-xs text-gray-500">
+                        {/* <div className="text-xs text-gray-500">
                           {new Date(it.date).toLocaleTimeString("en-IN", {
                             hour: "2-digit",
                             minute: "2-digit",
                           })}
-                        </div>
+                        </div> */}
                       </div>
                       <div className="flex items-center gap-2">
                         <span
